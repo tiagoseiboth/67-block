@@ -1,0 +1,68 @@
+{
+  "mv3Limits": {
+    "maxTotalStaticRules": 300000,
+    "maxTotalRegexRules": 950
+  },
+  "rulesets": [
+    {
+      "id": "ads",
+      "name": "Anúncios (EasyList + uBlock Ads)",
+      "maxRules": 140000,
+      "maxRegexRules": 450,
+      "sources": [
+        {
+          "name": "EasyList",
+          "url": "https://easylist.to/easylist/easylist.txt"
+        },
+        {
+          "name": "uBlock Filters - Ads",
+          "url": "https://ublockorigin.github.io/uAssets/filters/filters.txt"
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "name": "Privacidade & Trackers (EasyPrivacy + Peter Lowe + uBlock Privacy)",
+      "maxRules": 110000,
+      "maxRegexRules": 300,
+      "sources": [
+        {
+          "name": "EasyPrivacy",
+          "url": "https://easylist.to/easylist/easyprivacy.txt"
+        },
+        {
+          "name": "Peter Lowe's Ad and Tracking Server List",
+          "url": "https://pgl.yoyo.org/adservers/serverlist.php?hostformat=adblockplus&showintro=1&mimetype=plaintext"
+        },
+        {
+          "name": "uBlock Filters - Privacy",
+          "url": "https://ublockorigin.github.io/uAssets/filters/privacy.txt"
+        }
+      ]
+    },
+    {
+      "id": "popups",
+      "name": "Pop-unders, Anti-Adblock & Proteção (uBlock Badware/QuickFixes/Unbreak + Curadoria 67-block)",
+      "maxRules": 50000,
+      "maxRegexRules": 200,
+      "sources": [
+        {
+          "name": "67-block Pop-unders & Anti-Adblock Core",
+          "localFile": "scripts/extra-popups.txt"
+        },
+        {
+          "name": "uBlock Filters - Badware Risks",
+          "url": "https://ublockorigin.github.io/uAssets/filters/badware.txt"
+        },
+        {
+          "name": "uBlock Filters - Quick Fixes",
+          "url": "https://ublockorigin.github.io/uAssets/filters/quick-fixes.txt"
+        },
+        {
+          "name": "uBlock Filters - Unbreak",
+          "url": "https://ublockorigin.github.io/uAssets/filters/unbreak.txt"
+        }
+      ]
+    }
+  ]
+}

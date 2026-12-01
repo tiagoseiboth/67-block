@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>67-block — Opções e Regras</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="topbar">
+        <div class="brand">
+          <img src="../icons/icon-48.png" alt="67-block" class="logo" />
+          <div>
+            <h1>67-block</h1>
+            <p class="tagline">Bloqueio de rede MV3 + Defesa ativa anti-adblock e pop-unders</p>
+          </div>
+        </div>
+        <div class="global-box">
+          <span id="global-label">Ativo</span>
+          <label class="switch">
+            <input type="checkbox" id="opt-global-enabled" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </header>
+
+      <div id="toast" class="toast hidden" role="status"></div>
+
+      <section class="card">
+        <h2>Camadas de Proteção</h2>
+        <div class="toggle-list">
+          <label class="toggle-row">
+            <div>
+              <strong>Anúncios (EasyList + uBlock Ads)</strong>
+              <p>Bloqueia redes publicitárias, banners e scripts de anúncios.</p>
+              <span class="meta" id="meta-ads"></span>
+            </div>
+            <input type="checkbox" id="opt-rs-ads" />
+          </label>
+
+          <label class="toggle-row">
+            <div>
+              <strong>Privacidade &amp; Trackers (EasyPrivacy + Peter Lowe)</strong>
+              <p>Bloqueia pixels de rastreamento, telemetria e analytics invasivos.</p>
+              <span class="meta" id="meta-privacy"></span>
+            </div>
+            <input type="checkbox" id="opt-rs-privacy" />
+          </label>
+
+          <label class="toggle-row">
+            <div>
+              <strong>Pop-unders &amp; Anti-Adblock de Rede (uBlock + 67-block)</strong>
+              <p>Bloqueia redes de pop-under, domínios maliciosos e scripts de detecção.</p>
+              <span class="meta" id="meta-popups"></span>
+            </div>
+            <input type="checkbox" id="opt-rs-popups" />
+          </label>
+
+          <label class="toggle-row">
+            <div>
+              <strong>Defesa Ativa no Contexto da Página (Scriptlets MAIN World)</strong>
+              <p>
+                Intercepta <code>window.open</code> abusivo, overlays de click-hijacking e
+                neutraliza detectores anti-adblock (BlockAdBlock, FuckAdBlock, Admiral).
+              </p>
+            </div>
+            <input type="checkbox" id="opt-scriptlets" />
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Whitelist (Sites Liberados)</h2>
+        <p class="desc">
+          Sites nesta lista ficam 100% livres de bloqueio de rede e de scriptlets (cobre o domínio e
+          subdomínios).
+        </p>
+
+        <form id="whitelist-form" class="inline-form">
+          <input
+            type="text"
+            id="whitelist-input"
+            placeholder="Ex.: exemplo.com ou https://meu-site.com.br"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn primary">Adicionar</button>
+        </form>
+        <div id="whitelist-error" class="inline-error hidden"></div>
+        <ul id="whitelist-list" class="chip-list"></ul>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>Regras Personalizadas (DNR Dinâmico)</h2>
+            <p class="desc">
+              Uma regra por linha. Suporta <code>||dominio.com^</code>,
+              <code>@@||excecao.com^</code>, domínios puros e modificadores
+              (<code>$third-party</code>, <code>$script</code>, <code>$image</code>,
+              <code>$domain=site.com</code>). Linhas com <code>!</code> são comentários.
+            </p>
+          </div>
+          <span class="badge" id="custom-count-badge">0 regras ativas</span>
+        </div>
+
+        <textarea
+          id="custom-rules-textarea"
+          rows="10"
+          spellcheck="false"
+          placeholder="! Exemplos:&#10;||ads.exemplo.com^&#10;tracker.site.com$third-party,script&#10;@@||cdn.exemplo.com/necessario.js^"
+        ></textarea>
+
+        <div class="actions">
+          <button id="save-custom-btn" class="btn primary" type="button">
+            Salvar e Aplicar Regras
+          </button>
+        </div>
+
+        <div id="custom-errors-box" class="error-box hidden"></div>
+      </section>
+
+      <section class="card">
+        <h2>Status das Listas Compiladas</h2>
+        <div id="metadata-summary" class="meta-grid"></div>
+        <p class="hint">
+          Para atualizar as listas oficiais localmente, execute
+          <code>npm.cmd run update-lists</code> na pasta <code>e:\projetos\67-block</code> e clique
+          em <strong>Recarregar</strong> em <code>chrome://extensions</code>.
+        </p>
+      </section>
+    </div>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

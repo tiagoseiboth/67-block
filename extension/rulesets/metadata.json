@@ -1,0 +1,105 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-01T04:25:15.542Z",
+  "totals": {
+    "rules": 118908,
+    "regexRules": 0,
+    "maxStaticRules": 300000,
+    "maxRegexRules": 950
+  },
+  "rulesets": [
+    {
+      "id": "ads",
+      "name": "Anúncios (EasyList + uBlock Ads)",
+      "total": 52360,
+      "regexCount": 0,
+      "droppedInvalid": 4,
+      "droppedDuplicates": 3,
+      "droppedBudget": 0,
+      "conversionErrors": 3114,
+      "limitations": 0,
+      "sources": [
+        {
+          "name": "EasyList",
+          "url": "https://easylist.to/easylist/easylist.txt",
+          "fromCache": false,
+          "rawLines": 79462
+        },
+        {
+          "name": "uBlock Filters - Ads",
+          "url": "https://ublockorigin.github.io/uAssets/filters/filters.txt",
+          "fromCache": false,
+          "rawLines": 10696
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "name": "Privacidade & Trackers (EasyPrivacy + Peter Lowe + uBlock Privacy)",
+      "total": 60588,
+      "regexCount": 0,
+      "droppedInvalid": 187,
+      "droppedDuplicates": 730,
+      "droppedBudget": 0,
+      "conversionErrors": 396,
+      "limitations": 0,
+      "sources": [
+        {
+          "name": "EasyPrivacy",
+          "url": "https://easylist.to/easylist/easyprivacy.txt",
+          "fromCache": false,
+          "rawLines": 57692
+        },
+        {
+          "name": "Peter Lowe's Ad and Tracking Server List",
+          "url": "https://pgl.yoyo.org/adservers/serverlist.php?hostformat=adblockplus&showintro=1&mimetype=plaintext",
+          "fromCache": false,
+          "rawLines": 3591
+        },
+        {
+          "name": "uBlock Filters - Privacy",
+          "url": "https://ublockorigin.github.io/uAssets/filters/privacy.txt",
+          "fromCache": false,
+          "rawLines": 3440
+        }
+      ]
+    },
+    {
+      "id": "popups",
+      "name": "Pop-unders, Anti-Adblock & Proteção (uBlock Badware/QuickFixes/Unbreak + Curadoria 67-block)",
+      "total": 5960,
+      "regexCount": 0,
+      "droppedInvalid": 7,
+      "droppedDuplicates": 8,
+      "droppedBudget": 0,
+      "conversionErrors": 689,
+      "limitations": 0,
+      "sources": [
+        {
+          "name": "67-block Pop-unders & Anti-Adblock Core",
+          "url": "scripts/extra-popups.txt",
+          "fromCache": false,
+          "rawLines": 72
+        },
+        {
+          "name": "uBlock Filters - Badware Risks",
+          "url": "https://ublockorigin.github.io/uAssets/filters/badware.txt",
+          "fromCache": false,
+          "rawLines": 7075
+        },
+        {
+          "name": "uBlock Filters - Quick Fixes",
+          "url": "https://ublockorigin.github.io/uAssets/filters/quick-fixes.txt",
+          "fromCache": false,
+          "rawLines": 592
+        },
+        {
+          "name": "uBlock Filters - Unbreak",
+          "url": "https://ublockorigin.github.io/uAssets/filters/unbreak.txt",
+          "fromCache": false,
+          "rawLines": 6097
+        }
+      ]
+    }
+  ]
+}

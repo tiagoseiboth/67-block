@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>67-block</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <img src="../icons/icon-32.png" alt="67-block" class="logo" />
+          <div>
+            <h1>67-block</h1>
+            <span id="global-status-text" class="subtitle">Proteção ativa</span>
+          </div>
+        </div>
+        <label class="switch" title="Ligar/Desligar 67-block globalmente">
+          <input type="checkbox" id="global-toggle" checked />
+          <span class="slider"></span>
+        </label>
+      </header>
+
+      <main class="main">
+        <section class="site-card">
+          <div class="site-label">Site atual</div>
+          <div id="site-domain" class="site-domain">Carregando...</div>
+
+          <button id="site-toggle-btn" class="power-btn active" type="button">
+            <span class="power-dot"></span>
+            <span id="site-toggle-label">Ativo neste site</span>
+          </button>
+
+          <button id="reload-btn" class="reload-btn hidden" type="button">
+            Recarregar aba para aplicar
+          </button>
+        </section>
+
+        <section class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-value" id="stat-network">0</span>
+            <span class="stat-label">Rede bloqueada</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value accent" id="stat-popunders">0</span>
+            <span class="stat-label">Pop-unders barrados</span>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span id="scriptlet-badge" class="pill">Anti-adblock ativo</span>
+        <button id="open-options-btn" class="link-btn" type="button">
+          Opções &amp; Regras →
+        </button>
+      </footer>
+    </div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

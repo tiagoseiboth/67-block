@@ -1,0 +1,17 @@
+{
+  "name": "67-block",
+  "version": "1.0.0",
+  "description": "Extensão adblock potente para Google Chrome (Manifest V3) com bloqueio de rede completo e defesa ativa contra anti-adblock e pop-unders.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "update-lists": "node scripts/update-lists.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "verify": "node --test tests/*.test.mjs && node scripts/verify-extension.mjs"
+  },
+  "devDependencies": {
+    "@adguard/dnr-converter": "^2.1.1",
+    "@adguard/re2-wasm": "^1.2.1",
+    "@adguard/tsurlfilter": "^6.1.0"
+  }
+}
