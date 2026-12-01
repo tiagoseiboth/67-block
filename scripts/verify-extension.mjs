@@ -11,6 +11,7 @@ const ALLOWED_ACTIONS = new Set([
   'allowAllRequests',
   'upgradeScheme',
   'modifyHeaders',
+  'redirect',
 ]);
 
 function fail(msg) {
@@ -46,11 +47,36 @@ const requiredFiles = [
   ...Object.values(manifest.icons || {}),
   ...Object.values(manifest.action?.default_icon || {}),
   ...(manifest.declarative_net_request?.rule_resources || []).map((r) => r.path),
+  'content/popup-rules-data.js',
   'content/popunder-guard.js',
   'content/anti-adblock.js',
+  'content/youtube-shield.js',
+  'content/streaming-shield.js',
   'content/bridge.js',
+  'rulesets/popup-rules.json',
+  'rulesets/streaming.json',
+  'rulesets/surrogates.json',
   'rulesets/metadata.json',
+  'resources/noop.js',
+  'resources/noop.mp3',
+  'resources/vast.xml',
+  'resources/adsbygoogle.js',
+  'resources/gpt.js',
+  'resources/ima3.js',
+  'resources/analytics.js',
+  'resources/fuckadblock.js',
 ].filter(Boolean);
+
+const hasWebAccessibleResources = (manifest.web_accessible_resources || []).some(
+  (entry) =>
+    Array.isArray(entry.resources) &&
+    entry.resources.includes('resources/*') &&
+    Array.isArray(entry.matches) &&
+    entry.matches.includes('<all_urls>'),
+);
+if (!hasWebAccessibleResources) {
+  fail('manifest.web_accessible_resources deve expor "resources/*" para "<all_urls>"');
+}
 
 for (const rel of requiredFiles) {
   const abs = path.join(EXT_DIR, rel);
@@ -98,6 +124,16 @@ for (const resource of manifest.declarative_net_request.rule_resources) {
     if (!ALLOWED_ACTIONS.has(rule.action?.type)) {
       fail(`Ruleset ${resource.id}, regra ${rule.id}: action.type inválido (${rule.action?.type})`);
     }
+    if (rule.action.type === 'redirect') {
+      const extPath = rule.action.redirect?.extensionPath;
+      if (typeof extPath !== 'string' || !extPath.startsWith('/')) {
+        fail(`Ruleset ${resource.id}, regra ${rule.id}: redirect.extensionPath inválido (${extPath})`);
+      }
+      const targetAbs = path.join(EXT_DIR, extPath.slice(1));
+      if (!fs.existsSync(targetAbs)) {
+        fail(`Ruleset ${resource.id}, regra ${rule.id}: recurso de redirect ausente (extension${extPath})`);
+      }
+    }
 
     const cond = rule.condition || {};
     if (cond.urlFilter && cond.regexFilter) {
@@ -126,6 +162,12 @@ if (totalStaticRules > 300000) {
 }
 if (totalRegexRules > 1000) {
   fail(`Total de regras regex (${totalRegexRules}) excede o limite do Chrome de 1.000`);
+}
+
+// 4. Ensure Service Worker never closes user tabs post-creation
+const swSource = fs.readFileSync(path.join(EXT_DIR, 'background', 'sw.js'), 'utf8');
+if (/\btabs\.remove\b/.test(swSource)) {
+  fail('extension/background/sw.js não deve chamar chrome.tabs.remove (previne fechamento indevido de abas)');
 }
 
 console.log(

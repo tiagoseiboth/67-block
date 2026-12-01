@@ -16,6 +16,7 @@ export const DEFAULT_STATE = {
     ads: true,
     privacy: true,
     popups: true,
+    streaming: true,
   },
   scriptletsEnabled: true,
   whitelist: [],
@@ -30,7 +31,9 @@ let syncQueue = Promise.resolve();
 
 function enqueueSync(task) {
   const next = syncQueue.then(task, task);
-  syncQueue = next.catch(() => {});
+  syncQueue = next.catch((err) => {
+    console.error('[67-block] Erro na fila de sincronização:', err);
+  });
   return next;
 }
 
@@ -43,6 +46,7 @@ async function loadState() {
       ads: raw.rulesets?.ads !== undefined ? Boolean(raw.rulesets.ads) : true,
       privacy: raw.rulesets?.privacy !== undefined ? Boolean(raw.rulesets.privacy) : true,
       popups: raw.rulesets?.popups !== undefined ? Boolean(raw.rulesets.popups) : true,
+      streaming: raw.rulesets?.streaming !== undefined ? Boolean(raw.rulesets.streaming) : true,
     },
     scriptletsEnabled:
       raw.scriptletsEnabled !== undefined ? Boolean(raw.scriptletsEnabled) : true,
@@ -56,12 +60,28 @@ async function saveState(state) {
 }
 
 async function applyFullSync(state) {
-  const dnrResult = await syncDnrState(chrome, state);
-  const scriptletResult = await syncScriptlets(chrome, state);
+  let dnrResult = null;
+  let scriptletResult = null;
 
-  await chrome.action.setBadgeBackgroundColor({
-    color: state.enabled ? '#e11d48' : '#64748b',
-  });
+  try {
+    dnrResult = await syncDnrState(chrome, state);
+  } catch (err) {
+    console.error('[67-block] Falha ao sincronizar regras DNR:', err);
+  }
+
+  try {
+    scriptletResult = await syncScriptlets(chrome, state);
+  } catch (err) {
+    console.error('[67-block] Falha ao registrar scriptlets:', err);
+  }
+
+  try {
+    await chrome.action.setBadgeBackgroundColor({
+      color: state.enabled ? '#e11d48' : '#64748b',
+    });
+  } catch (err) {
+    console.error('[67-block] Falha ao atualizar cor do badge:', err);
+  }
 
   return { dnrResult, scriptletResult };
 }
@@ -257,6 +277,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
                 typeof message.patch?.rulesets?.popups === 'boolean'
                   ? message.patch.rulesets.popups
                   : current.rulesets.popups,
+              streaming:
+                typeof message.patch?.rulesets?.streaming === 'boolean'
+                  ? message.patch.rulesets.streaming
+                  : current.rulesets.streaming,
             },
             scriptletsEnabled:
               typeof message.patch?.scriptletsEnabled === 'boolean'
@@ -276,8 +300,8 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
           return {
             ok: true,
             state: next,
-            customRulesCount: dnrResult.customRulesCount,
-            customRuleErrors: dnrResult.customRuleErrors,
+            customRulesCount: dnrResult?.customRulesCount ?? 0,
+            customRuleErrors: dnrResult?.customRuleErrors ?? [],
             scriptletResult,
           };
         });

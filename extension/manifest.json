@@ -34,6 +34,16 @@
     }
   },
   "options_page": "options/options.html",
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "resources/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
   "declarative_net_request": {
     "rule_resources": [
       {
@@ -50,6 +60,16 @@
         "id": "popups",
         "enabled": true,
         "path": "rulesets/popups.json"
+      },
+      {
+        "id": "streaming",
+        "enabled": true,
+        "path": "rulesets/streaming.json"
+      },
+      {
+        "id": "surrogates",
+        "enabled": true,
+        "path": "rulesets/surrogates.json"
       }
     ]
   }

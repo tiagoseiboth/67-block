@@ -6,9 +6,9 @@
   "rulesets": [
     {
       "id": "ads",
-      "name": "Anúncios (EasyList + uBlock Ads)",
-      "maxRules": 140000,
-      "maxRegexRules": 450,
+      "name": "Anúncios (EasyList + uBlock + AdGuard Base + PT-BR)",
+      "maxRules": 130000,
+      "maxRegexRules": 350,
       "sources": [
         {
           "name": "EasyList",
@@ -17,14 +17,26 @@
         {
           "name": "uBlock Filters - Ads",
           "url": "https://ublockorigin.github.io/uAssets/filters/filters.txt"
+        },
+        {
+          "name": "AdGuard Base (without EasyList)",
+          "url": "https://filters.adtidy.org/extension/ublock/filters/2_without_easylist.txt"
+        },
+        {
+          "name": "EasyList Portuguese",
+          "url": "https://easylist-downloads.adblockplus.org/easylistportuguese.txt"
+        },
+        {
+          "name": "AdGuard Portuguese/Spanish",
+          "url": "https://filters.adtidy.org/extension/ublock/filters/9.txt"
         }
       ]
     },
     {
       "id": "privacy",
       "name": "Privacidade & Trackers (EasyPrivacy + Peter Lowe + uBlock Privacy)",
-      "maxRules": 110000,
-      "maxRegexRules": 300,
+      "maxRules": 95000,
+      "maxRegexRules": 250,
       "sources": [
         {
           "name": "EasyPrivacy",
@@ -42,8 +54,8 @@
     },
     {
       "id": "popups",
-      "name": "Pop-unders, Anti-Adblock & Proteção (uBlock Badware/QuickFixes/Unbreak + Curadoria 67-block)",
-      "maxRules": 50000,
+      "name": "Pop-unders, Annoyances & Anti-Adblock (uBlock + AdGuard Popups + 67-block)",
+      "maxRules": 45000,
       "maxRegexRules": 200,
       "sources": [
         {
@@ -61,6 +73,30 @@
         {
           "name": "uBlock Filters - Unbreak",
           "url": "https://ublockorigin.github.io/uAssets/filters/unbreak.txt"
+        },
+        {
+          "name": "AdGuard Annoyances - Popups",
+          "url": "https://filters.adtidy.org/extension/ublock/filters/19.txt"
+        },
+        {
+          "name": "uBlock Annoyances - Others",
+          "url": "https://ublockorigin.github.io/uAssets/filters/annoyances-others.txt"
+        },
+        {
+          "name": "uBlock Filters - Resource Abuse",
+          "url": "https://ublockorigin.github.io/uAssets/filters/resource-abuse.txt"
+        }
+      ]
+    },
+    {
+      "id": "streaming",
+      "name": "YouTube & Streaming (YouTube, Twitch, Spotify, Globoplay, Crunchyroll, Pluto TV)",
+      "maxRules": 25000,
+      "maxRegexRules": 150,
+      "sources": [
+        {
+          "name": "67-block YouTube & Streaming Core",
+          "localFile": "scripts/streaming-rules.txt"
         }
       ]
     }

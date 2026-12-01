@@ -5,6 +5,7 @@ const elGlobalLabel = document.getElementById('global-label');
 const elAds = document.getElementById('opt-rs-ads');
 const elPrivacy = document.getElementById('opt-rs-privacy');
 const elPopups = document.getElementById('opt-rs-popups');
+const elStreaming = document.getElementById('opt-rs-streaming');
 const elScriptlets = document.getElementById('opt-scriptlets');
 
 const whitelistForm = document.getElementById('whitelist-form');
@@ -131,6 +132,7 @@ function renderState(state) {
   elAds.checked = state.rulesets.ads;
   elPrivacy.checked = state.rulesets.privacy;
   elPopups.checked = state.rulesets.popups;
+  elStreaming.checked = state.rulesets.streaming !== false;
   elScriptlets.checked = state.scriptletsEnabled;
   customTextarea.value = state.customRulesText || '';
   renderWhitelist(state.whitelist || []);
@@ -164,6 +166,7 @@ for (const [el, key] of [
   [elAds, 'ads'],
   [elPrivacy, 'privacy'],
   [elPopups, 'popups'],
+  [elStreaming, 'streaming'],
 ]) {
   el.addEventListener('change', () =>
     patchSettings({ rulesets: { [key]: el.checked } }, 'Camada de rede atualizada'),

@@ -8,7 +8,12 @@ import {
   syncDnrState,
 } from '../extension/background/dnr-manager.js';
 import { PRIORITIES } from '../extension/background/rule-parser.js';
-import { buildExcludeMatches, syncScriptlets } from '../extension/background/scriptlet-manager.js';
+import {
+  YOUTUBE_SCRIPTLET_ID,
+  STREAMING_SCRIPTLET_ID,
+  buildExcludeMatches,
+  syncScriptlets,
+} from '../extension/background/scriptlet-manager.js';
 
 test('whitelist rules outrank all static and custom rules', () => {
   const rules = buildWhitelistRules(['https://www.Example.com/test', 'example.com']);
@@ -29,17 +34,34 @@ test('isDomainWhitelisted matches apex and subdomains', () => {
 test('paused global state disables all static rulesets and clears dynamic rules', () => {
   const state = {
     enabled: false,
-    rulesets: { ads: true, privacy: true, popups: true },
+    rulesets: { ads: true, privacy: true, popups: true, streaming: true },
     whitelist: ['example.com'],
     customRulesText: '||ads.test.com^',
   };
 
   const diff = computeStaticRulesetDiff(state);
   assert.deepEqual(diff.enableRulesetIds, []);
-  assert.deepEqual(diff.disableRulesetIds, ['ads', 'privacy', 'popups']);
+  assert.deepEqual(diff.disableRulesetIds, ['ads', 'privacy', 'popups', 'streaming', 'surrogates']);
 
   const dyn = buildDynamicRules(state);
   assert.equal(dyn.rules.length, 0);
+});
+
+test('surrogates ruleset follows scriptletsEnabled toggle', () => {
+  const withScriptlets = computeStaticRulesetDiff({
+    enabled: true,
+    scriptletsEnabled: true,
+    rulesets: { ads: true, privacy: true, popups: true, streaming: true },
+  });
+  assert.deepEqual(withScriptlets.enableRulesetIds, ['ads', 'privacy', 'popups', 'streaming', 'surrogates']);
+
+  const withoutScriptlets = computeStaticRulesetDiff({
+    enabled: true,
+    scriptletsEnabled: false,
+    rulesets: { ads: true, privacy: true, popups: true, streaming: true },
+  });
+  assert.deepEqual(withoutScriptlets.enableRulesetIds, ['ads', 'privacy', 'popups', 'streaming']);
+  assert.deepEqual(withoutScriptlets.disableRulesetIds, ['surrogates']);
 });
 
 test('syncDnrState and syncScriptlets interact cleanly with Chrome APIs', async () => {
@@ -72,21 +94,32 @@ test('syncDnrState and syncScriptlets interact cleanly with Chrome APIs', async 
 
   const state = {
     enabled: true,
-    rulesets: { ads: true, privacy: true, popups: false },
+    rulesets: { ads: true, privacy: true, popups: false, streaming: true },
     scriptletsEnabled: true,
     whitelist: ['trusted.org'],
     customRulesText: '||spam.example.com^',
   };
 
   await syncDnrState(fakeChrome, state);
-  assert.deepEqual(calls.enabled.enableRulesetIds, ['ads', 'privacy']);
+  assert.deepEqual(calls.enabled.enableRulesetIds, ['ads', 'privacy', 'streaming', 'surrogates']);
   assert.deepEqual(calls.enabled.disableRulesetIds, ['popups']);
   assert.deepEqual(calls.dynamic.removeRuleIds, [999]);
   assert.equal(calls.dynamic.addRules.length, 2);
   assert.equal(calls.badge.displayActionCountAsBadgeText, true);
 
   await syncScriptlets(fakeChrome, state);
-  assert.equal(calls.registered.length, 2);
+  assert.equal(calls.registered.length, 4);
   assert.equal(calls.registered[0].world, 'MAIN');
   assert.deepEqual(calls.registered[0].excludeMatches, buildExcludeMatches(['trusted.org']));
+  assert.ok(calls.registered.some((s) => s.id === YOUTUBE_SCRIPTLET_ID));
+  assert.ok(calls.registered.some((s) => s.id === STREAMING_SCRIPTLET_ID));
+
+  // Disabling streaming skips youtube-shield & streaming-shield registration
+  await syncScriptlets(fakeChrome, {
+    ...state,
+    rulesets: { ...state.rulesets, streaming: false },
+  });
+  assert.equal(calls.registered.length, 2);
+  assert.equal(calls.registered.some((s) => s.id === YOUTUBE_SCRIPTLET_ID), false);
+  assert.equal(calls.registered.some((s) => s.id === STREAMING_SCRIPTLET_ID), false);
 });

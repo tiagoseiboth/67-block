@@ -1,42 +1,69 @@
 {
   "version": "1.0.0",
-  "updatedAt": "2026-12-01T04:25:15.542Z",
+  "updatedAt": "2026-12-01T22:11:23.146Z",
   "totals": {
-    "rules": 118908,
+    "rules": 145879,
     "regexRules": 0,
     "maxStaticRules": 300000,
-    "maxRegexRules": 950
+    "maxRegexRules": 950,
+    "popupRulesCount": 2951,
+    "popupDomainCount": 306
+  },
+  "popupRules": {
+    "matchedLines": 2951,
+    "domainCount": 306,
+    "globalHostCount": 2555,
+    "globalSubstringCount": 222,
+    "allowCount": 90
   },
   "rulesets": [
     {
       "id": "ads",
-      "name": "Anúncios (EasyList + uBlock Ads)",
-      "total": 52360,
+      "name": "Anúncios (EasyList + uBlock + AdGuard Base + PT-BR)",
+      "total": 76932,
       "regexCount": 0,
-      "droppedInvalid": 4,
-      "droppedDuplicates": 3,
+      "droppedInvalid": 22,
+      "droppedDuplicates": 653,
       "droppedBudget": 0,
-      "conversionErrors": 3114,
+      "conversionErrors": 4259,
       "limitations": 0,
       "sources": [
         {
           "name": "EasyList",
           "url": "https://easylist.to/easylist/easylist.txt",
           "fromCache": false,
-          "rawLines": 79462
+          "rawLines": 79730
         },
         {
           "name": "uBlock Filters - Ads",
           "url": "https://ublockorigin.github.io/uAssets/filters/filters.txt",
           "fromCache": false,
           "rawLines": 10696
+        },
+        {
+          "name": "AdGuard Base (without EasyList)",
+          "url": "https://filters.adtidy.org/extension/ublock/filters/2_without_easylist.txt",
+          "fromCache": false,
+          "rawLines": 73265
+        },
+        {
+          "name": "EasyList Portuguese",
+          "url": "https://easylist-downloads.adblockplus.org/easylistportuguese.txt",
+          "fromCache": false,
+          "rawLines": 1750
+        },
+        {
+          "name": "AdGuard Portuguese/Spanish",
+          "url": "https://filters.adtidy.org/extension/ublock/filters/9.txt",
+          "fromCache": false,
+          "rawLines": 6739
         }
       ]
     },
     {
       "id": "privacy",
       "name": "Privacidade & Trackers (EasyPrivacy + Peter Lowe + uBlock Privacy)",
-      "total": 60588,
+      "total": 60592,
       "regexCount": 0,
       "droppedInvalid": 187,
       "droppedDuplicates": 730,
@@ -48,13 +75,13 @@
           "name": "EasyPrivacy",
           "url": "https://easylist.to/easylist/easyprivacy.txt",
           "fromCache": false,
-          "rawLines": 57692
+          "rawLines": 57693
         },
         {
           "name": "Peter Lowe's Ad and Tracking Server List",
           "url": "https://pgl.yoyo.org/adservers/serverlist.php?hostformat=adblockplus&showintro=1&mimetype=plaintext",
           "fromCache": false,
-          "rawLines": 3591
+          "rawLines": 3594
         },
         {
           "name": "uBlock Filters - Privacy",
@@ -66,20 +93,20 @@
     },
     {
       "id": "popups",
-      "name": "Pop-unders, Anti-Adblock & Proteção (uBlock Badware/QuickFixes/Unbreak + Curadoria 67-block)",
-      "total": 5960,
+      "name": "Pop-unders, Annoyances & Anti-Adblock (uBlock + AdGuard Popups + 67-block)",
+      "total": 8290,
       "regexCount": 0,
-      "droppedInvalid": 7,
-      "droppedDuplicates": 8,
+      "droppedInvalid": 11,
+      "droppedDuplicates": 11,
       "droppedBudget": 0,
-      "conversionErrors": 689,
+      "conversionErrors": 832,
       "limitations": 0,
       "sources": [
         {
           "name": "67-block Pop-unders & Anti-Adblock Core",
           "url": "scripts/extra-popups.txt",
           "fromCache": false,
-          "rawLines": 72
+          "rawLines": 78
         },
         {
           "name": "uBlock Filters - Badware Risks",
@@ -98,6 +125,43 @@
           "url": "https://ublockorigin.github.io/uAssets/filters/unbreak.txt",
           "fromCache": false,
           "rawLines": 6097
+        },
+        {
+          "name": "AdGuard Annoyances - Popups",
+          "url": "https://filters.adtidy.org/extension/ublock/filters/19.txt",
+          "fromCache": false,
+          "rawLines": 24038
+        },
+        {
+          "name": "uBlock Annoyances - Others",
+          "url": "https://ublockorigin.github.io/uAssets/filters/annoyances-others.txt",
+          "fromCache": false,
+          "rawLines": 8063
+        },
+        {
+          "name": "uBlock Filters - Resource Abuse",
+          "url": "https://ublockorigin.github.io/uAssets/filters/resource-abuse.txt",
+          "fromCache": false,
+          "rawLines": 229
+        }
+      ]
+    },
+    {
+      "id": "streaming",
+      "name": "YouTube & Streaming (YouTube, Twitch, Spotify, Globoplay, Crunchyroll, Pluto TV)",
+      "total": 65,
+      "regexCount": 0,
+      "droppedInvalid": 0,
+      "droppedDuplicates": 0,
+      "droppedBudget": 0,
+      "conversionErrors": 2,
+      "limitations": 0,
+      "sources": [
+        {
+          "name": "67-block YouTube & Streaming Core",
+          "url": "scripts/streaming-rules.txt",
+          "fromCache": false,
+          "rawLines": 89
         }
       ]
     }

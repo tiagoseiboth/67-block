@@ -46,6 +46,12 @@
 ||deloplen.com^
 ||dolohen.com^
 ||pndsn.com^$third-party
+||uswa-ads.co.uk^
+||vidverto.io^
+
+! === Regras $popup extraídas / garantidas pela curadoria 67-block ===
+/?tag=$popup,domain=fuckingfast.co
+$popup,third-party,domain=fuckingfast.co
 
 ! === Scripts conhecidos de detecção anti-adblock ===
 ||getadmiral.com^

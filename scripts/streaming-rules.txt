@@ -1,0 +1,88 @@
+! 67-block Curated Network Rules: YouTube & Major Streaming Platforms
+! Regras testadas para bloquear anúncios e telemetria sem quebrar o player de vídeo/áudio.
+! IMPORTANTE: NÃO bloquear googlevideo.com, youtubei/v1/player, jnn-pa.googleapis.com, gql.twitch.tv, ima3_dai.js ou pal.js.
+
+! === YouTube ===
+||youtube.com/api/stats/ads^
+||youtube.com/pagead/
+||youtube.com/ptracking^
+||youtube.com/get_midroll_info^
+||youtube.com/pcs/activeview^
+||youtube.com/api/stats/atr^
+||youtube.com/youtubei/v1/player/ad_break
+||youtube.com/youtubei/v1/log_event
+||youtube.com/get_video_info?*adunit$~third-party
+||youtube.com/api/stats/qoe?*adformat
+||youtube-nocookie.com/api/stats/ads^
+||youtube-nocookie.com/pagead/
+||youtube-nocookie.com/youtubei/v1/player/ad_break
+
+! === Twitch ===
+||edge.ads.twitch.tv^
+||analytics.m7g.twitch.tv^
+||spade.twitch.tv^
+||countess.twitch.tv^
+||amazon-adsystem.com/aax2/apstag.js$script,domain=twitch.tv,important
+||amazon-adsystem.com^$popup,domain=twitch.tv
+||flashtalking.com^$popup,domain=twitch.tv
+
+! === Spotify Web ===
+||adeventtracker.spotify.com^
+||ads-fa.spotify.com^
+||pixel.byspotify.com^
+||spclient.wg.spotify.com/ads/
+||spclient.wg.spotify.com/ad-logic/
+||spclient.wg.spotify.com/gabo-receiver-service/
+||open.spotify.com/api/ads/
+||spotifycdn.com/cdn/js/retargeting-pixels.
+
+! === SoundCloud ===
+||soundcloud.com/audio-ads?
+||eventgateway.soundcloud.com^
+||telemetry.soundcloud.com^
+||promoted.soundcloud.com^
+
+! === Crunchyroll ===
+||crunchyroll.com/awidget/
+||crunchyroll.com/tracker?
+||eec.crunchyroll.com^
+||pl.crunchyroll.com^
+
+! === Globoplay / Globo ===
+||ads.globo.com^
+||horizon-track.globo.com^
+||telemetry.globo.com^
+||s3.glbimg.com/v1/AUTH_*/ads/
+
+! === Pluto TV ===
+||plutotv.imgix.net/pauseads/$domain=pluto.tv
+||service-ad-image-ga-weighted.prd.pluto.tv^
+||sp.pluto.tv^
+||saa.pluto.tv^
+
+! === Dailymotion / Paramount+ / Prime Video / Max / Disney+ / Kick / Rumble / Vimeo ===
+||dailymotion.com/logger/
+||speedtest.dailymotion.com/latencies.js
+||aa.paramountplus.com^
+||saa.paramountplus.com^
+||link.us.paramountplus.com^
+||telegraph.api.hbo.com^
+||fls-na.amazon.com^
+||fls-eu.amazon.com^
+||unagi.amazon.com^
+||stats.live-video.net^$domain=kick.com
+||rumble.com/l/
+/em.rumble.com/t/*$image
+
+! === Redes de anúncios em vídeo (SSAI / VAST / Instream) ===
+||fwmrm.net^$third-party
+||innovid.com^$third-party
+||springserve.com^$third-party
+||spotxchange.com^
+||spotx.tv^
+||teads.tv^$third-party
+||connatix.com^$third-party
+||aniview.com^$third-party
+||vidoomy.com^$third-party
+||jwpltx.com^
+||conviva.com^$third-party

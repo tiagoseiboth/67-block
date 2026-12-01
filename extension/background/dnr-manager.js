@@ -4,7 +4,7 @@ import {
   parseCustomRules,
 } from './rule-parser.js';
 
-export const ALL_STATIC_RULESET_IDS = ['ads', 'privacy', 'popups'];
+export const ALL_STATIC_RULESET_IDS = ['ads', 'privacy', 'popups', 'streaming', 'surrogates'];
 export const MAX_DYNAMIC_RULES = 30000;
 const CUSTOM_RULES_START_ID = 50000;
 
@@ -84,7 +84,11 @@ export function computeStaticRulesetDiff(state) {
   const disableRulesetIds = [];
 
   for (const id of ALL_STATIC_RULESET_IDS) {
-    const shouldEnable = Boolean(state.enabled) && Boolean(state.rulesets?.[id]);
+    const isWanted =
+      id === 'surrogates'
+        ? state.scriptletsEnabled !== false
+        : Boolean(state.rulesets?.[id]);
+    const shouldEnable = Boolean(state.enabled) && isWanted;
     if (shouldEnable) enableRulesetIds.push(id);
     else disableRulesetIds.push(id);
   }

@@ -7,6 +7,7 @@ const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 const SOURCES_PATH = path.join(ROOT_DIR, 'scripts', 'sources.json');
 const CACHE_DIR = path.join(ROOT_DIR, '.cache', 'lists');
 const RULESETS_DIR = path.join(ROOT_DIR, 'extension', 'rulesets');
+const POPUP_DATA_JS_PATH = path.join(ROOT_DIR, 'extension', 'content', 'popup-rules-data.js');
 
 const ASCII_RE = /^[\x00-\x7F]*$/;
 const ALLOWED_ACTION_TYPES = new Set([
@@ -215,6 +216,145 @@ export function validateMv3Budgets(rulesetSummaries, mv3Limits) {
   return { totalRules, totalRegex };
 }
 
+const PURE_HOST_RE = /^\|\|([a-z0-9.-]+)\^?$/i;
+
+/**
+ * Extract non-cosmetic $popup rules (including @@ allow exceptions) from raw ABP filter texts.
+ * DNR converters drop $popup rules because MV3 DNR has no native popup resourceType.
+ */
+export function extractPopupRules(rawTexts) {
+  const allowHosts = new Set();
+  const allowSubstrings = new Set();
+  const domainRules = new Map();
+  const globalHosts = new Set();
+  const globalThirdPartyHosts = new Set();
+  const globalSubstrings = new Set();
+  const globalThirdPartySubstrings = new Set();
+
+  let matchedLines = 0;
+
+  for (const rawText of rawTexts) {
+    if (typeof rawText !== 'string') continue;
+    const lines = rawText.split(/\r?\n/);
+
+    for (const raw of lines) {
+      const line = raw.trim();
+      if (!line || line.startsWith('!') || line.startsWith('[')) continue;
+      if (
+        line.includes('##') ||
+        line.includes('#@#') ||
+        line.includes('#?#') ||
+        line.includes('#%#')
+      ) {
+        continue;
+      }
+
+      const dollarIdx = line.lastIndexOf('$');
+      if (dollarIdx < 0) continue;
+
+      const modStr = line.slice(dollarIdx + 1).trim();
+      if (!modStr) continue;
+
+      const mods = modStr.split(',').map((m) => m.trim().toLowerCase()).filter(Boolean);
+      if (!mods.includes('popup')) continue;
+
+      const isAllow = line.startsWith('@@');
+      let pattern = (isAllow ? line.slice(2, dollarIdx) : line.slice(0, dollarIdx)).trim();
+
+      // Skip regex patterns (/.../) to avoid false positives or ReDoS
+      if (pattern.startsWith('/') && pattern.endsWith('/') && pattern.length > 2) {
+        continue;
+      }
+
+      // Skip overly broad negations-only or unsupported modifier combos
+      const isThirdParty = mods.includes('third-party') || mods.includes('3p');
+      const domainMod = mods.find((m) => m.startsWith('domain='));
+      const patternLower = pattern.toLowerCase();
+
+      if (isAllow) {
+        const hostMatch = patternLower.match(PURE_HOST_RE);
+        if (hostMatch && !hostMatch[1].includes('*')) {
+          allowHosts.add(hostMatch[1].replace(/\.$/, ''));
+          matchedLines++;
+        } else if (patternLower && patternLower !== '*' && patternLower.length >= 4) {
+          allowSubstrings.add(patternLower);
+          matchedLines++;
+        }
+        continue;
+      }
+
+      if (domainMod) {
+        const domainSpec = domainMod.slice('domain='.length).split('|').filter(Boolean);
+        const positiveDomains = domainSpec.filter((d) => !d.startsWith('~') && !d.includes('*'));
+        if (positiveDomains.length === 0) {
+          // Negated-only domain= rule (e.g. ://ads.$popup,domain=~ads.reddit.com)
+          // Only keep specific URL patterns (>= 5 chars)
+          if (patternLower.length >= 5 && patternLower !== '*') {
+            if (isThirdParty) globalThirdPartySubstrings.add(patternLower);
+            else globalSubstrings.add(patternLower);
+            matchedLines++;
+          }
+          continue;
+        }
+
+        const entry = !patternLower || patternLower === '*'
+          ? (isThirdParty ? '*3p*' : null)
+          : (isThirdParty ? `3p:${patternLower}` : patternLower);
+
+        if (!entry) continue;
+
+        for (const dom of positiveDomains) {
+          const cleanDom = dom.replace(/\.$/, '');
+          if (!domainRules.has(cleanDom)) domainRules.set(cleanDom, new Set());
+          domainRules.get(cleanDom).add(entry);
+        }
+        matchedLines++;
+        continue;
+      }
+
+      // Global $popup rules (no domain= scoping)
+      const hostMatch = patternLower.match(PURE_HOST_RE);
+      if (hostMatch && !hostMatch[1].includes('*') && hostMatch[1].includes('.')) {
+        const cleanHost = hostMatch[1].replace(/\.$/, '');
+        if (isThirdParty) globalThirdPartyHosts.add(cleanHost);
+        else globalHosts.add(cleanHost);
+        matchedLines++;
+        continue;
+      }
+
+      if (patternLower && patternLower !== '*' && patternLower.length >= 5) {
+        if (isThirdParty) globalThirdPartySubstrings.add(patternLower);
+        else globalSubstrings.add(patternLower);
+        matchedLines++;
+      }
+    }
+  }
+
+  const domainRulesObj = {};
+  for (const [dom, set] of [...domainRules.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
+    domainRulesObj[dom] = [...set];
+  }
+
+  return {
+    data: {
+      allowHosts: [...allowHosts].sort(),
+      allowSubstrings: [...allowSubstrings].sort(),
+      domainRules: domainRulesObj,
+      globalHosts: [...globalHosts].sort(),
+      globalThirdPartyHosts: [...globalThirdPartyHosts].sort(),
+      globalSubstrings: [...globalSubstrings].sort(),
+      globalThirdPartySubstrings: [...globalThirdPartySubstrings].sort(),
+    },
+    stats: {
+      matchedLines,
+      domainCount: Object.keys(domainRulesObj).length,
+      globalHostCount: globalHosts.size + globalThirdPartyHosts.size,
+      globalSubstringCount: globalSubstrings.size + globalThirdPartySubstrings.size,
+      allowCount: allowHosts.size + allowSubstrings.size,
+    },
+  };
+}
+
 function slugify(name) {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
@@ -259,6 +399,7 @@ export async function runBuild() {
 
   const summaries = [];
   const compiledOutputs = [];
+  const allRawTexts = [];
 
   for (const rs of config.rulesets) {
     console.log(`\n[67-block] Compilando ruleset "${rs.id}" (${rs.name})...`);
@@ -272,6 +413,7 @@ export async function runBuild() {
         `  - ${src.name}: ${lineCount.toLocaleString('pt-BR')} linhas${fromCache ? ' (cache)' : ''}`,
       );
       texts.push(text);
+      allRawTexts.push(text);
       sourceMeta.push({
         name: src.name,
         url: src.url || src.localFile,
@@ -299,12 +441,25 @@ export async function runBuild() {
   }
 
   const totals = validateMv3Budgets(summaries, config.mv3Limits);
+  const popupExtracted = extractPopupRules(allRawTexts);
 
   // Atomic write only after all rulesets pass MV3 budget checks
   for (const out of compiledOutputs) {
     const outPath = path.join(RULESETS_DIR, `${out.id}.json`);
     fs.writeFileSync(outPath, JSON.stringify(out.rules), 'utf8');
   }
+
+  fs.writeFileSync(
+    path.join(RULESETS_DIR, 'popup-rules.json'),
+    JSON.stringify(popupExtracted.data),
+    'utf8',
+  );
+  fs.mkdirSync(path.dirname(POPUP_DATA_JS_PATH), { recursive: true });
+  fs.writeFileSync(
+    POPUP_DATA_JS_PATH,
+    `window.__67B_POPUP_RULES__ = ${JSON.stringify(popupExtracted.data)};\n`,
+    'utf8',
+  );
 
   const metadata = {
     version: '1.0.0',
@@ -314,7 +469,10 @@ export async function runBuild() {
       regexRules: totals.totalRegex,
       maxStaticRules: config.mv3Limits.maxTotalStaticRules,
       maxRegexRules: config.mv3Limits.maxTotalRegexRules,
+      popupRulesCount: popupExtracted.stats.matchedLines,
+      popupDomainCount: popupExtracted.stats.domainCount,
     },
+    popupRules: popupExtracted.stats,
     rulesets: summaries,
   };
 
@@ -325,7 +483,7 @@ export async function runBuild() {
   );
 
   console.log(
-    `\n[67-block] Build concluído: ${totals.totalRules.toLocaleString('pt-BR')} regras totais (${totals.totalRegex} regex) salvas em extension/rulesets/`,
+    `\n[67-block] Build concluído: ${totals.totalRules.toLocaleString('pt-BR')} regras DNR + ${popupExtracted.stats.matchedLines.toLocaleString('pt-BR')} regras $popup salvas em extension/rulesets/`,
   );
   return metadata;
 }

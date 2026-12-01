@@ -1,0 +1,268 @@
+[
+  {
+    "id": 1,
+    "priority": 2000000,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/resources/adsbygoogle.js" }
+    },
+    "condition": {
+      "urlFilter": "||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+      "resourceTypes": ["script", "xmlhttprequest"]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 2000000,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/resources/adsbygoogle.js" }
+    },
+    "condition": {
+      "urlFilter": "||pagead2.googlesyndication.com/pagead/js/show_ads.js",
+      "resourceTypes": ["script", "xmlhttprequest"]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 2000000,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/resources/gpt.js" }
+    },
+    "condition": {
+      "urlFilter": "||securepubads.g.doubleclick.net/tag/js/gpt.js",
+      "resourceTypes": ["script", "xmlhttprequest"]
+    }
+  },
+  {
+    "id": 4,
+    "priority": 2000000,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/resources/gpt.js" }
+    },
+    "condition": {
+      "urlFilter": "||www.googletagservices.com/tag/js/gpt.js",
+      "resourceTypes": ["script", "xmlhttprequest"]
+    }
+  },
+  {
+    "id": 5,
+    "priority": 2000000,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/resources/ima3.js" }
+    },
+    "condition": {
+      "urlFilter": "||imasdk.googleapis.com/js/sdkloader/ima3.js",
+      "resourceTypes": ["script", "xmlhttprequest"]
+    }
+  },
+  {
+    "id": 6,
+    "priority": 2000000,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/resources/analytics.js" }
+    },
+    "condition": {
+      "urlFilter": "||www.google-analytics.com/analytics.js",
+      "resourceTypes": ["script", "xmlhttprequest"]
+    }
+  },
+  {
+    "id": 7,
+    "priority": 2000000,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/resources/analytics.js" }
+    },
+    "condition": {
+      "urlFilter": "||www.googletagmanager.com/gtag/js",
+      "resourceTypes": ["script", "xmlhttprequest"]
+    }
+  },
+  {
+    "id": 8,
+    "priority": 2000000,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/resources/noop.js" }
+    },
+    "condition": {
+      "urlFilter": "||www.googletagmanager.com/gtm.js",
+      "resourceTypes": ["script", "xmlhttprequest"]
+    }
+  },
+  {
+    "id": 9,
+    "priority": 2000000,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/resources/noop.js" }
+    },
+    "condition": {
+      "urlFilter": "||fundingchoicesmessages.google.com^",
+      "resourceTypes": ["script", "xmlhttprequest"]
+    }
+  },
+  {
+    "id": 10,
+    "priority": 2000000,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/resources/noop.js" }
+    },
+    "condition": {
+      "urlFilter": "||ad.vidverto.io/vidverto/js/",
+      "resourceTypes": ["script", "xmlhttprequest"]
+    }
+  },
+  {
+    "id": 11,
+    "priority": 2000000,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/resources/noop.js" }
+    },
+    "condition": {
+      "urlFilter": "||www.uswa-ads.co.uk/player/",
+      "resourceTypes": ["script", "xmlhttprequest"]
+    }
+  },
+  {
+    "id": 12,
+    "priority": 2000000,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/resources/noop.js" }
+    },
+    "condition": {
+      "urlFilter": "||cdn.taboola.com/",
+      "resourceTypes": ["script", "xmlhttprequest"]
+    }
+  },
+  {
+    "id": 13,
+    "priority": 2000000,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/resources/noop.js" }
+    },
+    "condition": {
+      "urlFilter": "||widgets.outbrain.com/",
+      "resourceTypes": ["script", "xmlhttprequest"]
+    }
+  },
+  {
+    "id": 14,
+    "priority": 2000000,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/resources/noop.js" }
+    },
+    "condition": {
+      "urlFilter": "||static.ads-twitter.com/",
+      "resourceTypes": ["script", "xmlhttprequest"]
+    }
+  },
+  {
+    "id": 15,
+    "priority": 2000000,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/resources/noop.js" }
+    },
+    "condition": {
+      "urlFilter": "||connect.facebook.net/*/fbevents.js",
+      "resourceTypes": ["script", "xmlhttprequest"]
+    }
+  },
+  {
+    "id": 16,
+    "priority": 2000000,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/resources/fuckadblock.js" }
+    },
+    "condition": {
+      "urlFilter": "/fuckadblock",
+      "resourceTypes": ["script"]
+    }
+  },
+  {
+    "id": 17,
+    "priority": 2000000,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/resources/fuckadblock.js" }
+    },
+    "condition": {
+      "urlFilter": "/blockadblock",
+      "resourceTypes": ["script"]
+    }
+  },
+  {
+    "id": 18,
+    "priority": 2000000,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/resources/ima3.js" }
+    },
+    "condition": {
+      "urlFilter": "||s0.2mdn.net/instream/html5/ima3.js",
+      "resourceTypes": ["script", "xmlhttprequest"]
+    }
+  },
+  {
+    "id": 19,
+    "priority": 2000000,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/resources/vast.xml" }
+    },
+    "condition": {
+      "urlFilter": "||pubads.g.doubleclick.net/gampad/ads",
+      "resourceTypes": ["xmlhttprequest", "other"]
+    }
+  },
+  {
+    "id": 20,
+    "priority": 2000000,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/resources/vast.xml" }
+    },
+    "condition": {
+      "urlFilter": "||googleads.g.doubleclick.net/pagead/ads",
+      "resourceTypes": ["xmlhttprequest", "other"]
+    }
+  },
+  {
+    "id": 21,
+    "priority": 2000000,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/resources/noop.mp3" }
+    },
+    "condition": {
+      "urlFilter": "||p-cdn.us/public/",
+      "initiatorDomains": ["soundcloud.com"],
+      "resourceTypes": ["media"]
+    }
+  },
+  {
+    "id": 22,
+    "priority": 2000000,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/resources/noop.mp3" }
+    },
+    "condition": {
+      "urlFilter": "||sndcdn.com/audio/",
+      "initiatorDomains": ["soundcloud.com"],
+      "resourceTypes": ["media"]
+    }
+  }
+]
