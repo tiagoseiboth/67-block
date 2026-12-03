@@ -24,7 +24,7 @@ test('filterNetworkLines strips cosmetic, comments, and empty lines', () => {
   assert.equal(result, '||ads.example.com^\n@@||ads.example.com/safe.js^');
 });
 
-test('sanitizeDnrRule rejects non-ASCII, dual filters, and unsupported redirect actions', () => {
+test('sanitizeDnrRule accepts queryTransform redirects, rejects arbitrary redirects and PCRE lookarounds', () => {
   assert.equal(
     sanitizeDnrRule({
       id: 1,
@@ -37,6 +37,38 @@ test('sanitizeDnrRule rejects non-ASCII, dual filters, and unsupported redirect 
   assert.equal(
     sanitizeDnrRule({
       id: 2,
+      action: { type: 'redirect', redirect: { url: 'https://evil.example/' } },
+      condition: { urlFilter: '||a.com^' },
+    }),
+    null,
+  );
+
+  const qtRule = sanitizeDnrRule({
+    id: 3,
+    action: {
+      type: 'redirect',
+      redirect: { transform: { queryTransform: { removeParams: ['fbclid', 'utm_source'] } } },
+    },
+    condition: { urlFilter: '^fbclid=', resourceTypes: ['main_frame'] },
+  });
+  assert.ok(qtRule);
+  assert.deepEqual(qtRule.action.redirect.transform.queryTransform.removeParams, [
+    'fbclid',
+    'utm_source',
+  ]);
+
+  assert.equal(
+    sanitizeDnrRule({
+      id: 4,
+      action: { type: 'block' },
+      condition: { regexFilter: 'foo(?=bar)' },
+    }),
+    null,
+  );
+
+  assert.equal(
+    sanitizeDnrRule({
+      id: 5,
       action: { type: 'block' },
       condition: { urlFilter: '||münchen.de^' },
     }),
@@ -45,7 +77,7 @@ test('sanitizeDnrRule rejects non-ASCII, dual filters, and unsupported redirect 
 
   assert.equal(
     sanitizeDnrRule({
-      id: 3,
+      id: 6,
       action: { type: 'block' },
       condition: { urlFilter: '||a.com^', regexFilter: 'a\\.com' },
     }),
@@ -53,7 +85,7 @@ test('sanitizeDnrRule rejects non-ASCII, dual filters, and unsupported redirect 
   );
 
   const valid = sanitizeDnrRule({
-    id: 4,
+    id: 7,
     priority: 10,
     action: { type: 'block' },
     condition: { urlFilter: '||doubleclick.net^', resourceTypes: ['script'] },

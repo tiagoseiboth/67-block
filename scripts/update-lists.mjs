@@ -10,12 +10,14 @@ const RULESETS_DIR = path.join(ROOT_DIR, 'extension', 'rulesets');
 const POPUP_DATA_JS_PATH = path.join(ROOT_DIR, 'extension', 'content', 'popup-rules-data.js');
 
 const ASCII_RE = /^[\x00-\x7F]*$/;
+const PCRE_UNSUPPORTED_RE = /\(\?[=!<]|\\[1-9]/;
 const ALLOWED_ACTION_TYPES = new Set([
   'block',
   'allow',
   'allowAllRequests',
   'upgradeScheme',
   'modifyHeaders',
+  'redirect',
 ]);
 const DOMAIN_ARRAY_FIELDS = [
   'initiatorDomains',
@@ -53,6 +55,64 @@ export function filterNetworkLines(rawText) {
   return kept.join('\n');
 }
 
+function isPlainObject(val) {
+  return Boolean(val) && typeof val === 'object' && !Array.isArray(val);
+}
+
+function sanitizeQueryTransformRedirect(redirect) {
+  if (!isPlainObject(redirect)) return null;
+  const redirectKeys = Object.keys(redirect);
+  if (redirectKeys.length !== 1 || redirectKeys[0] !== 'transform') return null;
+
+  const transform = redirect.transform;
+  if (!isPlainObject(transform)) return null;
+  const transformKeys = Object.keys(transform);
+  if (transformKeys.length !== 1 || transformKeys[0] !== 'queryTransform') return null;
+
+  const qt = transform.queryTransform;
+  if (!isPlainObject(qt)) return null;
+
+  const cleanQt = {};
+  let hasClause = false;
+
+  if (qt.removeParams !== undefined) {
+    if (!Array.isArray(qt.removeParams) || qt.removeParams.length === 0) return null;
+    const cleaned = qt.removeParams.filter(
+      (p) => typeof p === 'string' && p.length > 0 && ASCII_RE.test(p),
+    );
+    if (cleaned.length !== qt.removeParams.length) return null;
+    cleanQt.removeParams = cleaned;
+    hasClause = true;
+  }
+
+  if (qt.addOrReplaceParams !== undefined) {
+    if (!Array.isArray(qt.addOrReplaceParams) || qt.addOrReplaceParams.length === 0) return null;
+    const cleaned = [];
+    for (const entry of qt.addOrReplaceParams) {
+      if (
+        !isPlainObject(entry) ||
+        typeof entry.key !== 'string' ||
+        entry.key.length === 0 ||
+        !ASCII_RE.test(entry.key) ||
+        typeof entry.value !== 'string' ||
+        !ASCII_RE.test(entry.value)
+      ) {
+        return null;
+      }
+      cleaned.push({
+        key: entry.key,
+        value: entry.value,
+        ...(entry.replaceOnly !== undefined ? { replaceOnly: Boolean(entry.replaceOnly) } : {}),
+      });
+    }
+    cleanQt.addOrReplaceParams = cleaned;
+    hasClause = true;
+  }
+
+  if (!hasClause) return null;
+  return { transform: { queryTransform: cleanQt } };
+}
+
 /**
  * Validate and sanitize a single Chrome MV3 DNR rule.
  * Returns null if the rule could be rejected by Chrome.
@@ -61,6 +121,13 @@ export function sanitizeDnrRule(rule) {
   if (!rule || typeof rule !== 'object') return null;
   if (!rule.action || !ALLOWED_ACTION_TYPES.has(rule.action.type)) return null;
   if (!rule.condition || typeof rule.condition !== 'object') return null;
+
+  let cleanAction = rule.action;
+  if (rule.action.type === 'redirect') {
+    const cleanRedirect = sanitizeQueryTransformRedirect(rule.action.redirect);
+    if (!cleanRedirect) return null;
+    cleanAction = { type: 'redirect', redirect: cleanRedirect };
+  }
 
   const cond = { ...rule.condition };
 
@@ -72,7 +139,13 @@ export function sanitizeDnrRule(rule) {
     if (!cond.urlFilter.length || !ASCII_RE.test(cond.urlFilter)) return null;
   }
   if (typeof cond.regexFilter === 'string') {
-    if (!cond.regexFilter.length || !ASCII_RE.test(cond.regexFilter)) return null;
+    if (
+      !cond.regexFilter.length ||
+      !ASCII_RE.test(cond.regexFilter) ||
+      PCRE_UNSUPPORTED_RE.test(cond.regexFilter)
+    ) {
+      return null;
+    }
   }
 
   // Validate domain arrays (must be non-empty ASCII strings)
@@ -110,7 +183,7 @@ export function sanitizeDnrRule(rule) {
   return {
     id: rule.id,
     priority,
-    action: rule.action,
+    action: cleanAction,
     condition: cond,
   };
 }

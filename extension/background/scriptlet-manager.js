@@ -4,6 +4,12 @@ export const MAIN_SCRIPTLET_ID = '67block-main-defense';
 export const BRIDGE_SCRIPTLET_ID = '67block-bridge';
 export const YOUTUBE_SCRIPTLET_ID = '67block-youtube-shield';
 export const STREAMING_SCRIPTLET_ID = '67block-streaming-shield';
+export const TWITCH_SCRIPTLET_ID = '67block-twitch-shield';
+
+const TWITCH_MATCHES = [
+  '*://*.twitch.tv/*',
+  '*://twitch.tv/*',
+];
 
 const YOUTUBE_MATCHES = [
   '*://*.youtube.com/*',
@@ -13,8 +19,6 @@ const YOUTUBE_MATCHES = [
 ];
 
 const STREAMING_MATCHES = [
-  '*://*.twitch.tv/*',
-  '*://twitch.tv/*',
   '*://*.crunchyroll.com/*',
   '*://crunchyroll.com/*',
   '*://open.spotify.com/*',
@@ -67,6 +71,7 @@ export async function syncScriptlets(chromeApi, state) {
     BRIDGE_SCRIPTLET_ID,
     YOUTUBE_SCRIPTLET_ID,
     STREAMING_SCRIPTLET_ID,
+    TWITCH_SCRIPTLET_ID,
   ];
 
   const registered = await scripting.getRegisteredContentScripts({ ids });
@@ -123,6 +128,16 @@ export async function syncScriptlets(chromeApi, state) {
         id: STREAMING_SCRIPTLET_ID,
         js: ['content/streaming-shield.js'],
         matches: STREAMING_MATCHES,
+        ...(excludeMatches.length > 0 ? { excludeMatches } : {}),
+        runAt: 'document_start',
+        world: 'MAIN',
+        allFrames: true,
+        persistAcrossSessions: true,
+      },
+      {
+        id: TWITCH_SCRIPTLET_ID,
+        js: ['content/twitch-shield.js'],
+        matches: TWITCH_MATCHES,
         ...(excludeMatches.length > 0 ? { excludeMatches } : {}),
         runAt: 'document_start',
         world: 'MAIN',

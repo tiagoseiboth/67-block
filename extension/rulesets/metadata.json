@@ -1,50 +1,56 @@
 {
   "version": "1.0.0",
-  "updatedAt": "2026-12-01T22:11:23.146Z",
+  "updatedAt": "2026-12-03T12:53:24.351Z",
   "totals": {
-    "rules": 145879,
+    "rules": 244268,
     "regexRules": 0,
     "maxStaticRules": 300000,
     "maxRegexRules": 950,
-    "popupRulesCount": 2951,
-    "popupDomainCount": 306
+    "popupRulesCount": 3093,
+    "popupDomainCount": 309
   },
   "popupRules": {
-    "matchedLines": 2951,
-    "domainCount": 306,
-    "globalHostCount": 2555,
-    "globalSubstringCount": 222,
-    "allowCount": 90
+    "matchedLines": 3093,
+    "domainCount": 309,
+    "globalHostCount": 2642,
+    "globalSubstringCount": 268,
+    "allowCount": 92
   },
   "rulesets": [
     {
       "id": "ads",
-      "name": "Anúncios (EasyList + uBlock + AdGuard Base + PT-BR)",
-      "total": 76932,
+      "name": "Anúncios (EasyList + uBlock 2020-2026 + AdGuard Base/Mobile + PT-BR + NoCoin)",
+      "total": 81865,
       "regexCount": 0,
-      "droppedInvalid": 22,
-      "droppedDuplicates": 653,
+      "droppedInvalid": 8,
+      "droppedDuplicates": 1133,
       "droppedBudget": 0,
-      "conversionErrors": 4259,
+      "conversionErrors": 5623,
       "limitations": 0,
       "sources": [
         {
           "name": "EasyList",
           "url": "https://easylist.to/easylist/easylist.txt",
           "fromCache": false,
-          "rawLines": 79730
+          "rawLines": 80305
         },
         {
-          "name": "uBlock Filters - Ads",
-          "url": "https://ublockorigin.github.io/uAssets/filters/filters.txt",
+          "name": "uBlock Filters - Ads (Full 2020-2026)",
+          "url": "https://ublockorigin.github.io/uAssets/filters/filters.min.txt",
           "fromCache": false,
-          "rawLines": 10696
+          "rawLines": 26311
         },
         {
           "name": "AdGuard Base (without EasyList)",
           "url": "https://filters.adtidy.org/extension/ublock/filters/2_without_easylist.txt",
           "fromCache": false,
-          "rawLines": 73265
+          "rawLines": 73187
+        },
+        {
+          "name": "AdGuard Mobile Ads",
+          "url": "https://filters.adtidy.org/extension/ublock/filters/11.txt",
+          "fromCache": false,
+          "rawLines": 9198
         },
         {
           "name": "EasyList Portuguese",
@@ -56,63 +62,75 @@
           "name": "AdGuard Portuguese/Spanish",
           "url": "https://filters.adtidy.org/extension/ublock/filters/9.txt",
           "fromCache": false,
-          "rawLines": 6739
+          "rawLines": 6734
+        },
+        {
+          "name": "NoCoin Filter",
+          "url": "https://raw.githubusercontent.com/hoshsadiq/adblock-nocoin-list/master/nocoin.txt",
+          "fromCache": false,
+          "rawLines": 358
         }
       ]
     },
     {
       "id": "privacy",
-      "name": "Privacidade & Trackers (EasyPrivacy + Peter Lowe + uBlock Privacy)",
-      "total": 60592,
+      "name": "Privacidade & Trackers (EasyPrivacy + Peter Lowe + uBlock Privacy + AdGuard URL Tracking)",
+      "total": 63339,
       "regexCount": 0,
-      "droppedInvalid": 187,
-      "droppedDuplicates": 730,
+      "droppedInvalid": 28,
+      "droppedDuplicates": 853,
       "droppedBudget": 0,
-      "conversionErrors": 396,
+      "conversionErrors": 572,
       "limitations": 0,
       "sources": [
         {
           "name": "EasyPrivacy",
           "url": "https://easylist.to/easylist/easyprivacy.txt",
           "fromCache": false,
-          "rawLines": 57693
+          "rawLines": 57713
         },
         {
           "name": "Peter Lowe's Ad and Tracking Server List",
           "url": "https://pgl.yoyo.org/adservers/serverlist.php?hostformat=adblockplus&showintro=1&mimetype=plaintext",
           "fromCache": false,
-          "rawLines": 3594
+          "rawLines": 3601
         },
         {
           "name": "uBlock Filters - Privacy",
           "url": "https://ublockorigin.github.io/uAssets/filters/privacy.txt",
           "fromCache": false,
           "rawLines": 3440
+        },
+        {
+          "name": "AdGuard URL Tracking",
+          "url": "https://filters.adtidy.org/extension/ublock/filters/17.txt",
+          "fromCache": false,
+          "rawLines": 4085
         }
       ]
     },
     {
       "id": "popups",
-      "name": "Pop-unders, Annoyances & Anti-Adblock (uBlock + AdGuard Popups + 67-block)",
-      "total": 8290,
+      "name": "Pop-unders, Malware & Anti-Adblock (HaGeZi Pop-Up/Hoster + Dandelion Anti-Malware + AdGuard + uBlock + Fanboy)",
+      "total": 98968,
       "regexCount": 0,
-      "droppedInvalid": 11,
-      "droppedDuplicates": 11,
+      "droppedInvalid": 2,
+      "droppedDuplicates": 341,
       "droppedBudget": 0,
-      "conversionErrors": 832,
+      "conversionErrors": 1611,
       "limitations": 0,
       "sources": [
         {
           "name": "67-block Pop-unders & Anti-Adblock Core",
           "url": "scripts/extra-popups.txt",
           "fromCache": false,
-          "rawLines": 78
+          "rawLines": 97
         },
         {
           "name": "uBlock Filters - Badware Risks",
           "url": "https://ublockorigin.github.io/uAssets/filters/badware.txt",
           "fromCache": false,
-          "rawLines": 7075
+          "rawLines": 7076
         },
         {
           "name": "uBlock Filters - Quick Fixes",
@@ -130,26 +148,56 @@
           "name": "AdGuard Annoyances - Popups",
           "url": "https://filters.adtidy.org/extension/ublock/filters/19.txt",
           "fromCache": false,
-          "rawLines": 24038
+          "rawLines": 24050
+        },
+        {
+          "name": "AdGuard Annoyances - Other",
+          "url": "https://filters.adtidy.org/extension/ublock/filters/22.txt",
+          "fromCache": false,
+          "rawLines": 3059
         },
         {
           "name": "uBlock Annoyances - Others",
           "url": "https://ublockorigin.github.io/uAssets/filters/annoyances-others.txt",
           "fromCache": false,
-          "rawLines": 8063
+          "rawLines": 8068
         },
         {
           "name": "uBlock Filters - Resource Abuse",
           "url": "https://ublockorigin.github.io/uAssets/filters/resource-abuse.txt",
           "fromCache": false,
           "rawLines": 229
+        },
+        {
+          "name": "Fanboy's Annoyance",
+          "url": "https://easylist.to/easylist/fanboy-annoyance.txt",
+          "fromCache": false,
+          "rawLines": 50997
+        },
+        {
+          "name": "HaGeZi Pop-Up Ads",
+          "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/popupads.txt",
+          "fromCache": false,
+          "rawLines": 71668
+        },
+        {
+          "name": "HaGeZi Badware Hoster",
+          "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/hoster.txt",
+          "fromCache": false,
+          "rawLines": 1426
+        },
+        {
+          "name": "Dandelion Sprout's Anti-Malware List",
+          "url": "https://raw.githubusercontent.com/DandelionSprout/adfilt/master/Dandelion%20Sprout%27s%20Anti-Malware%20List.txt",
+          "fromCache": false,
+          "rawLines": 14629
         }
       ]
     },
     {
       "id": "streaming",
-      "name": "YouTube & Streaming (YouTube, Twitch, Spotify, Globoplay, Crunchyroll, Pluto TV)",
-      "total": 65,
+      "name": "YouTube, Twitch & Streaming (Twitch SSAI/CSAI, YouTube, Spotify, Globoplay, Crunchyroll, Pluto TV)",
+      "total": 96,
       "regexCount": 0,
       "droppedInvalid": 0,
       "droppedDuplicates": 0,
@@ -161,7 +209,7 @@
           "name": "67-block YouTube & Streaming Core",
           "url": "scripts/streaming-rules.txt",
           "fromCache": false,
-          "rawLines": 89
+          "rawLines": 121
         }
       ]
     }

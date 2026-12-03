@@ -11,6 +11,7 @@ import { PRIORITIES } from '../extension/background/rule-parser.js';
 import {
   YOUTUBE_SCRIPTLET_ID,
   STREAMING_SCRIPTLET_ID,
+  TWITCH_SCRIPTLET_ID,
   buildExcludeMatches,
   syncScriptlets,
 } from '../extension/background/scriptlet-manager.js';
@@ -108,13 +109,14 @@ test('syncDnrState and syncScriptlets interact cleanly with Chrome APIs', async 
   assert.equal(calls.badge.displayActionCountAsBadgeText, true);
 
   await syncScriptlets(fakeChrome, state);
-  assert.equal(calls.registered.length, 4);
+  assert.equal(calls.registered.length, 5);
   assert.equal(calls.registered[0].world, 'MAIN');
   assert.deepEqual(calls.registered[0].excludeMatches, buildExcludeMatches(['trusted.org']));
   assert.ok(calls.registered.some((s) => s.id === YOUTUBE_SCRIPTLET_ID));
   assert.ok(calls.registered.some((s) => s.id === STREAMING_SCRIPTLET_ID));
+  assert.ok(calls.registered.some((s) => s.id === TWITCH_SCRIPTLET_ID));
 
-  // Disabling streaming skips youtube-shield & streaming-shield registration
+  // Disabling streaming skips youtube-shield, streaming-shield, and twitch-shield registration
   await syncScriptlets(fakeChrome, {
     ...state,
     rulesets: { ...state.rulesets, streaming: false },
@@ -122,4 +124,5 @@ test('syncDnrState and syncScriptlets interact cleanly with Chrome APIs', async 
   assert.equal(calls.registered.length, 2);
   assert.equal(calls.registered.some((s) => s.id === YOUTUBE_SCRIPTLET_ID), false);
   assert.equal(calls.registered.some((s) => s.id === STREAMING_SCRIPTLET_ID), false);
+  assert.equal(calls.registered.some((s) => s.id === TWITCH_SCRIPTLET_ID), false);
 });

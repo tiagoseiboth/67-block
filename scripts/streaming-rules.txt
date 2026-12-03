@@ -18,11 +18,34 @@
 ||youtube-nocookie.com/youtubei/v1/player/ad_break
 
 ! === Twitch ===
+! IMPORTANTE: NÃO bloquear gql.twitch.tv, usher.ttvnw.net, *.hls.ttvnw.net, *.jtvnw.net ou *.twitchcdn.net.
 ||edge.ads.twitch.tv^
+||ads.twitch.tv^
+||ad-delivery.twitch.tv^
 ||analytics.m7g.twitch.tv^
 ||spade.twitch.tv^
 ||countess.twitch.tv^
+||amazon-adsystem.com^$domain=twitch.tv,important
 ||amazon-adsystem.com/aax2/apstag.js$script,domain=twitch.tv,important
+||aax.amazon-adsystem.com^
+||aax-us-east.amazon-adsystem.com^
+||s.amazon-adsystem.com^
+||media-amazon.com^$media,domain=twitch.tv,important
+||doubleclick.net^$domain=twitch.tv,important
+||googlesyndication.com^$domain=twitch.tv,important
+||innovid.com^$domain=twitch.tv,important
+||fwmrm.net^$domain=twitch.tv,important
+||imrworldwide.com^$domain=twitch.tv
+||scorecardresearch.com^$domain=twitch.tv
+||moatads.com^$domain=twitch.tv
+||adsafeprotected.com^$domain=twitch.tv
+||doubleverify.com^$domain=twitch.tv
+||pubmatic.com^$domain=twitch.tv
+||rubiconproject.com^$domain=twitch.tv
+||openx.net^$domain=twitch.tv
+||adnxs.com^$domain=twitch.tv
+||casalemedia.com^$domain=twitch.tv
+||criteo.com^$domain=twitch.tv
 ||amazon-adsystem.com^$popup,domain=twitch.tv
 ||flashtalking.com^$popup,domain=twitch.tv
 
@@ -75,6 +98,10 @@
 /em.rumble.com/t/*$image
 
 ! === Redes de anúncios em vídeo (SSAI / VAST / Instream) ===
+||adservice.google.com^
+||adservice.google.com.br^
+||tpc.googlesyndication.com^
+||s0.2mdn.net^$third-party
 ||fwmrm.net^$third-party
 ||innovid.com^$third-party
 ||springserve.com^$third-party
@@ -84,5 +111,10 @@
 ||connatix.com^$third-party
 ||aniview.com^$third-party
 ||vidoomy.com^$third-party
+||vidazoo.com^$third-party
+||primis.tech^$third-party
 ||jwpltx.com^
 ||conviva.com^$third-party
+||doubleverify.com^$third-party
+||adsafeprotected.com^$third-party
+||moatads.com^$third-party

@@ -264,5 +264,65 @@
       "initiatorDomains": ["soundcloud.com"],
       "resourceTypes": ["media"]
     }
+  },
+  {
+    "id": 23,
+    "priority": 2000000,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/resources/apstag.js" }
+    },
+    "condition": {
+      "urlFilter": "||c.amazon-adsystem.com/aax2/apstag.js",
+      "resourceTypes": ["script", "xmlhttprequest"]
+    }
+  },
+  {
+    "id": 24,
+    "priority": 2000000,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/resources/apstag.js" }
+    },
+    "condition": {
+      "urlFilter": "||cdn.amazon-adsystem.com/aax2/apstag.js",
+      "resourceTypes": ["script", "xmlhttprequest"]
+    }
+  },
+  {
+    "id": 25,
+    "priority": 2000000,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/resources/noop.js" }
+    },
+    "condition": {
+      "urlFilter": "||static.adsafeprotected.com/",
+      "resourceTypes": ["script", "xmlhttprequest"]
+    }
+  },
+  {
+    "id": 26,
+    "priority": 2000000,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/resources/noop.js" }
+    },
+    "condition": {
+      "urlFilter": "||cdn.doubleverify.com/",
+      "resourceTypes": ["script", "xmlhttprequest"]
+    }
+  },
+  {
+    "id": 27,
+    "priority": 2000000,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/resources/noop.js" }
+    },
+    "condition": {
+      "urlFilter": "||sb.scorecardresearch.com/beacon.js",
+      "resourceTypes": ["script", "xmlhttprequest"]
+    }
   }
 ]

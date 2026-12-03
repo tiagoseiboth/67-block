@@ -48,6 +48,25 @@
 ||pndsn.com^$third-party
 ||uswa-ads.co.uk^
 ||vidverto.io^
+||rtmark.net^
+||acridity.com^
+||tsyndicate.com^
+||magsrv.com^
+||a-ads.com^$third-party
+||coinzilla.com^$third-party
+||galaksion.com^
+||evadav.com^
+||richpush.co^
+||richads.com^
+||clickaine.com^
+||pushground.com^
+||in-page-push.com^
+||errorception.com^$third-party
+||adspyglass.com^
+||betterbanner.org^
+||adskeeper.co.uk^
+||adskeeper.com^
+||idealmedia.io^
 
 ! === Regras $popup extraídas / garantidas pela curadoria 67-block ===
 /?tag=$popup,domain=fuckingfast.co

@@ -52,6 +52,7 @@ const requiredFiles = [
   'content/anti-adblock.js',
   'content/youtube-shield.js',
   'content/streaming-shield.js',
+  'content/twitch-shield.js',
   'content/bridge.js',
   'rulesets/popup-rules.json',
   'rulesets/streaming.json',
@@ -65,6 +66,7 @@ const requiredFiles = [
   'resources/ima3.js',
   'resources/analytics.js',
   'resources/fuckadblock.js',
+  'resources/apstag.js',
 ].filter(Boolean);
 
 const hasWebAccessibleResources = (manifest.web_accessible_resources || []).some(
@@ -126,12 +128,24 @@ for (const resource of manifest.declarative_net_request.rule_resources) {
     }
     if (rule.action.type === 'redirect') {
       const extPath = rule.action.redirect?.extensionPath;
-      if (typeof extPath !== 'string' || !extPath.startsWith('/')) {
-        fail(`Ruleset ${resource.id}, regra ${rule.id}: redirect.extensionPath inválido (${extPath})`);
-      }
-      const targetAbs = path.join(EXT_DIR, extPath.slice(1));
-      if (!fs.existsSync(targetAbs)) {
-        fail(`Ruleset ${resource.id}, regra ${rule.id}: recurso de redirect ausente (extension${extPath})`);
+      const qt = rule.action.redirect?.transform?.queryTransform;
+      if (typeof extPath === 'string') {
+        if (!extPath.startsWith('/')) {
+          fail(`Ruleset ${resource.id}, regra ${rule.id}: redirect.extensionPath inválido (${extPath})`);
+        }
+        const targetAbs = path.join(EXT_DIR, extPath.slice(1));
+        if (!fs.existsSync(targetAbs)) {
+          fail(`Ruleset ${resource.id}, regra ${rule.id}: recurso de redirect ausente (extension${extPath})`);
+        }
+      } else if (
+        qt &&
+        typeof qt === 'object' &&
+        ((Array.isArray(qt.removeParams) && qt.removeParams.length > 0) ||
+          (Array.isArray(qt.addOrReplaceParams) && qt.addOrReplaceParams.length > 0))
+      ) {
+        // Safe MV3 $removeparam queryTransform redirect
+      } else {
+        fail(`Ruleset ${resource.id}, regra ${rule.id}: redirect inválido`);
       }
     }
 
